@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>wieLang — Документация</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --bg-elevated: #111827;
+      --bg-card: #151c2c;
+      --bg-hover: #1c2538;
+      --border: #1e293b;
+      --border-light: #2a3649;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --accent-hover: #7dd3fc;
+      --green: #4ade80;
+      --orange: #fb923c;
+      --red: #f87171;
+      --purple: #c084fc;
+      --sidebar-w: 280px;
+      --radius: 10px;
+      --shadow: 0 4px 24px rgba(0,0,0,0.35);
+      --font: 'Inter', system-ui, -apple-system, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 15.5px;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--bg-elevated);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      z-index: 100;
+      transition: transform 0.25s ease;
+    }
+
+    .sidebar-header {
+      padding: 22px 20px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .logo-mark {
+      width: 34px; height: 34px;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 14px;
+      color: #fff;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-text {
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.3px;
+    }
+
+    .logo-text span { color: var(--accent); }
+
+    .version-badge {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .version-badge .dot {
+      width: 6px; height: 6px;
+      background: var(--green);
+      border-radius: 50%;
+    }
+
+    .sidebar-search {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-search input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px 9px 36px;
+      color: var(--text);
+      font-size: 13.5px;
+      font-family: var(--font);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .sidebar-search input:focus {
+      border-color: var(--accent);
+    }
+
+    .sidebar-search {
+      position: relative;
+    }
+
+    .sidebar-search::before {
+      content: '⌕';
+      position: absolute;
+      left: 28px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      font-size: 15px;
+      pointer-events: none;
+    }
+
+    .nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 10px 24px;
+    }
+
+    .nav::-webkit-scrollbar { width: 5px; }
+    .nav::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 4px; }
+
+    .nav-section {
+      margin-bottom: 6px;
+    }
+
+    .nav-section-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+      padding: 10px 12px 6px;
+    }
+
+    .nav a {
+      display: block;
+      padding: 7px 12px;
+      border-radius: 7px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      transition: all 0.12s;
+    }
+
+    .nav a:hover {
+      background: var(--bg-hover);
+      color: var(--text);
+    }
+
+    .nav a.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* Main */
+    .main {
+      margin-left: var(--sidebar-w);
+      min-height: 100vh;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 15, 25, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 40px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .topbar-title {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: var(--font);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s;
+      text-decoration: none;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-hover);
+      color: var(--text);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b0f19;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .content {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 48px 40px 120px;
+    }
+
+    /* Typography */
+    h1 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: 1.55rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      margin: 56px 0 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    h2:first-of-type { border-top: none; margin-top: 36px; }
+
+    h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin: 32px 0 12px;
+      color: #f1f5f9;
+    }
+
+    h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin: 22px 0 8px;
+      color: var(--accent);
+    }
+
+    p { margin-bottom: 14px; color: var(--text-muted); }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    ul, ol {
+      margin: 0 0 16px 22px;
+      color: var(--text-muted);
+    }
+
+    li { margin-bottom: 6px; }
+
+    strong { color: var(--text); font-weight: 600; }
+
+    /* Code */
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #e0f2fe;
+    }
+
+    pre {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      overflow-x: auto;
+      margin: 14px 0 20px;
+      position: relative;
+      box-shadow: var(--shadow);
+    }
+
+    pre code {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #cbd5e1;
+    }
+
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      border-radius: var(--radius) var(--radius) 0 0;
+      padding: 8px 14px;
+      margin-bottom: -1px;
+    }
+
+    .code-header + pre {
+      border-radius: 0 0 var(--radius) var(--radius);
+      margin-top: 0;
+    }
+
+    .code-lang {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-dim);
+    }
+
+    .copy-btn {
+      font-size: 12px;
+      color: var(--text-dim);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font);
+      padding: 3px 8px;
+      border-radius: 5px;
+      transition: all 0.12s;
+    }
+
+    .copy-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text);
+    }
+
+    /* Cards & tables */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin: 18px 0;
+    }
+
+    .card h4 { margin-top: 0; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 18px 0;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      transition: border-color 0.15s;
+    }
+
+    .feature-card:hover { border-color: var(--border-light); }
+
+    .feature-card .icon {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .feature-card h4 {
+      margin: 0 0 6px;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .feature-card p {
+      font-size: 13.5px;
+      margin: 0;
+      color: var(--text-dim);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 24px;
+      font-size: 14px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    td code {
+      font-size: 12.5px;
+    }
+
+    tr:hover td { background: rgba(255,255,255,0.015); }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-blue { background: rgba(56,189,248,0.15); color: var(--accent); }
+    .badge-green { background: rgba(74,222,128,0.15); color: var(--green); }
+    .badge-orange { background: rgba(251,146,60,0.15); color: var(--orange); }
+    .badge-red { background: rgba(248,113,113,0.15); color: var(--red); }
+    .badge-purple { background: rgba(192,132,252,0.15); color: var(--purple); }
+
+    /* Hero */
+    .hero {
+      padding: 20px 0 10px;
+    }
+
+    .hero-lead {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 620px;
+      margin-bottom: 28px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    /* Alert boxes */
+    .alert {
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin: 18px 0;
+      font-size: 14px;
+      border: 1px solid;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .alert-info {
+      background: rgba(56,189,248,0.08);
+      border-color: rgba(56,189,248,0.25);
+      color: #bae6fd;
+    }
+
+    .alert-warn {
+      background: rgba(251,146,60,0.08);
+      border-color: rgba(251,146,60,0.25);
+      color: #fdba74;
+    }
+
+    .alert-danger {
+      background: rgba(248,113,113,0.08);
+      border-color: rgba(248,113,113,0.25);
+      color: #fca5a5;
+    }
+
+    .alert-icon { font-size: 18px; line-height: 1.3; flex-shrink: 0; }
+
+    /* TOC in content */
+    .toc {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 24px 0 32px;
+    }
+
+    .toc-title {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-dim);
+      margin-bottom: 10px;
+    }
+
+    .toc ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      columns: 2;
+      column-gap: 24px;
+    }
+
+    .toc li { margin-bottom: 5px; break-inside: avoid; }
+    .toc a { font-size: 13.5px; color: var(--text-muted); }
+    .toc a:hover { color: var(--accent); }
+
+    /* Mobile */
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 38px; height: 38px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 90;
+    }
+
+    @media (max-width: 900px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .sidebar-overlay.open { display: block; }
+      .main { margin-left: 0; }
+      .menu-toggle { display: grid; place-items: center; }
+      .content { padding: 32px 20px 80px; }
+      .topbar { padding: 0 16px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .toc ul { columns: 1; }
+      h1 { font-size: 1.9rem; }
+    }
+
+    /* Live demo */
+    .demo-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin: 16px 0 24px;
+    }
+
+    .demo-box .demo-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+
+    #toast-demo, #counter-demo, #progress-demo {
+      margin-top: 10px;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 40px;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="#" class="logo">
+        <div class="logo-mark">w</div>
+        <div class="logo-text">wie<span>Lang</span></div>
+      </a>
+      <div class="version-badge">
+        <span class="dot"></span>
+        Runtime 1.1.2
+      </div>
+    </div>
+
+    <div class="sidebar-search">
+      <input type="search" id="nav-search" placeholder="Поиск по API..." autocomplete="off" />
+    </div>
+
+    <nav class="nav" id="nav">
+      <div class="nav-section">
+        <div class="nav-section-title">Начало</div>
+        <a href="#intro" class="nav-link">Введение</a>
+        <a href="#install" class="nav-link">Подключение</a>
+        <a href="#meta" class="nav-link">Мета-директивы</a>
+        <a href="#philosophy" class="nav-link">Философия</a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-title">Основы</div>
+        <a href="#console" class="nav-link">Консоль</a>
+        <a href="#types" class="nav-link">Типы</a>
+        <a href="#utils" class="nav-link">Утилиты</a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-title">DOM & События</div>
+        <a href="#dom" class="nav-link">DOM</a>
+        <a href="#events" class="nav-link">События</a>
+        <a href="#ui" class="nav-link">UI-компоненты</a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-title">Данные</div>
+        <a href="#arrays" class="nav-link">Массивы</a>
+        <a href="#strings" class="nav-link">Строки</a>
+        <a href="#numbers" class="nav-link">Числа</a>
+        <a href="#objects" class="nav-link">Объекты</a>
+        <a href="#dates" class="nav-link">Даты</a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-title">Асинхронность</div>
+        <a href="#timers" class="nav-link">Таймеры</a>
+        <a href="#network" class="nav-link">Сеть</a>
+        <a href="#promises" class="nav-link">Промисы</a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-title">Расширенное</div>
+        <a href="#storage" class="nav-link">Хранилище</a>
+        <a href="#forms" class="nav-link">Формы</a>
+        <a href="#router" class="nav-link">Роутер & i18n</a>
+        <a href="#markdown" class="nav-link">Markdown</a>
+        <a href="#crypto" class="nav-link">Крипто</a>
+        <a href="#canvas" class="nav-link">Canvas & Audio</a>
+        <a href="#misc" class="nav-link">Прочее</a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-title">Безопасность</div>
+        <a href="#security" class="nav-link">Security Notes</a>
+      </div>
+    </nav>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button class="menu-toggle" id="menu-toggle" aria-label="Меню">☰</button>
+        <div class="topbar-title" id="topbar-title">Документация</div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-primary" id="btn-add-to-site">Добавить на сайт</button>
+      </div>
+    </header>
+
+    <article class="content">
+      <!-- INTRO -->
+      <section id="intro" class="hero">
+        <h1>wieLang</h1>
+        <p class="hero-lead">
+          Лёгкий JavaScript-рантайм, который делает веб-разработку максимально простой.
+          Один файл — сотни готовых функций. Никаких сборщиков, зависимостей и сложной настройки.
+        </p>
+        <div class="hero-meta">
+          <span class="badge badge-blue">Runtime 1.1.2</span>
+          <span class="badge badge-green">Zero dependencies</span>
+          <span class="badge badge-purple">Browser-first</span>
+          <span class="badge badge-orange">Security hardened</span>
+        </div>
+      </section>
+
+      <div class="toc">
+        <div class="toc-title">Содержание</div>
+        <ul>
+          <li><a href="#install">Подключение</a></li>
+          <li><a href="#meta">Мета-директивы .w</a></li>
+          <li><a href="#console">Консоль & типы</a></li>
+          <li><a href="#dom">DOM API</a></li>
+          <li><a href="#arrays">Массивы & строки</a></li>
+          <li><a href="#ui">UI-компоненты</a></li>
+          <li><a href="#network">Сеть & промисы</a></li>
+          <li><a href="#security">Безопасность</a></li>
+        </ul>
+      </div>
+
+      <div class="grid-2">
+        <div class="feature-card">
+          <div class="icon">⚡</div>
+          <h4>Мгновенный старт</h4>
+          <p>Подключи один скрипт — и все функции уже в глобальной области видимости.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">🧩</div>
+          <h4>Всё включено</h4>
+          <p>DOM, UI, сеть, хранилище, массивы, даты, markdown, crypto и многое другое.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">🔒</div>
+          <h4>Hardened 1.1.2</h4>
+          <p>Защита от XSS, Prototype Pollution, безопасные UUID и ограничение WebSocket.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">📦</div>
+          <h4>Файлы .w</h4>
+          <p>Пиши логику в отдельных файлах с мета-заголовками и версионированием API.</p>
+        </div>
+      </div>
+
+      <!-- INSTALL -->
+      <h2 id="install">Подключение</h2>
+      <p>Подключите рантайм с CDN — ничего скачивать и собирать не нужно.</p>
+
+      <div class="code-header">
+        <span class="code-lang">HTML</span>
+        <button class="copy-btn" data-copy>Копировать</button>
+      </div>
+      <pre><code>&lt;!-- 1. Рантайм с CDN --&gt;
+&lt;script src="https://cdn.fbn.su/static/wielang/wie.js"&gt;&lt;/script&gt;
+
+&lt;!-- 2. Ваш код (файл .w) --&gt;
+&lt;script data-wie="app.w"&gt;&lt;/script&gt;
+
+&lt;!-- или через src --&gt;
+&lt;script src="app.w"&gt;&lt;/script&gt;</code></pre>
+
+      <p>Рантайм сам найдёт все теги <code>&lt;script&gt;</code> с <code>src="*.w"</code> или атрибутом <code>data-wie</code>, загрузит их через <code>fetch</code> и выполнит.</p>
+
+      <div class="alert alert-info">
+        <span class="alert-icon">ℹ</span>
+        <div>
+          <strong>Важно:</strong> файлы <code>.w</code> должны отдаваться сервером с корректным MIME-типом
+          (лучше <code>text/plain</code> или <code>application/javascript</code>). При работе с <code>file://</code>
+          некоторые браузеры блокируют <code>fetch</code> — используйте локальный сервер.
+        </div>
+      </div>
+
+      <!-- META -->
+      <h2 id="meta">Мета-директивы</h2>
+      <p>В начале любого <code>.w</code>-файла можно указать служебные комментарии:</p>
+
+      <div class="code-header">
+        <span class="code-lang">.w</span>
+        <button class="copy-btn" data-copy>Копировать</button>
+      </div>
+      <pre><code>//!file="app.w"
+//!dir="/"
+//!wie_ver="1.1.2"
+
+// Ваш код ниже
+log("Привет из wieLang!");
+text("title", "Документация");</code></pre>
+
+      <table>
+        <thead>
+          <tr><th>Директива</th><th>Описание</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>//!file="..."</code></td>
+            <td>Имя файла (для логов и сообщений об ошибках)</td>
+          </tr>
+          <tr>
+            <td><code>//!dir="..."</code></td>
+            <td>Логическая директория (зарезервировано для будущих модулей)</td>
+          </tr>
+          <tr>
+            <td><code>//!wie_ver="1.1.2"</code></td>
+            <td>Требуемая версия API. Рантайм поднимет только функции ≤ этой версии</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- PHILOSOPHY -->
+      <h2 id="philosophy">Философия</h2>
+      <ul>
+        <li><strong>Глобальные функции</strong> — никакого <code>import</code>, всё доступно сразу.</li>
+        <li><strong>Короткие имена</strong> — <code>$</code>, <code>$$</code>, <code>text</code>, <code>on</code>, <code>map</code>, <code>getJSON</code>.</li>
+        <li><strong>Безопасные умолчания</strong> (с 1.1.2) — экранирование, запрет опасных ключей, только <code>wss://</code>.</li>
+        <li><strong>Один файл</strong> — легко встраивать в любые проекты и статику.</li>
+      </ul>
+
+      <!-- CONSOLE -->
+      <h2 id="console">Консоль</h2>
+      <p>Обёртки над <code>console.*</code> с короткими именами.</p>
+
+      <div class="code-header">
+        <span class="code-lang">JavaScript</span>
+        <button class="copy-btn" data-copy>Копировать</button>
+      </div>
+      <pre><code>log("Привет", { a: 1 });
+say("То же самое, что log");
+warn("Предупреждение");
+error("Ошибка");
+info("Информация");
+logJSON({ user: "anna", role: "admin" });
+logTable([{ id: 1, name: "A" }, { id: 2, name: "B" }]);
+time("calc");
+// ... код ...
+timeEnd("calc");</code></pre>
+
+      <!-- TYPES -->
+      <h2 id="types">Типы</h2>
+      <p>Строгие проверки типов. При несоответствии выбрасывают <code>TypeError</code>.</p>
+
+      <table>
+        <thead>
+          <tr><th>Функция</th><th>Описание</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>str(v)</code></td><td>Строка</td></tr>
+          <tr><td><code>int(v)</code></td><td>Целое число</td></tr>
+          <tr><td><code>flt(v)</code></td><td>Число (float)</td></tr>
+          <tr><td><code>bool(v)</code></td><td>Boolean</td></tr>
+          <tr><td><code>fn(v)</code></td><td>Функция</td></tr>
+          <tr><td><code>arr(v)</code></td><td>Массив</td></tr>
+          <tr><td><code>obj(v)</code></td><td>Обычный объект (не массив, не null)</td></tr>
+          <tr><td><code>any(v)</code></td><td>Любое значение (без проверки)</td></tr>
+        </tbody>
+      </table>
+
+      <div class="code-header">
+        <span class="code-lang">JavaScript</span>
+        <button class="copy-btn" data-copy>Копировать</button>
+      </div>
+      <pre><code>func("greet", function(name) {
+  name = str(name);
+  return "Привет, " + name;
+});
+
+log(greet("Мир")); // ок
+// greet(42);     // TypeError</code></pre>
+
+      <!-- UTILS -->
+      <h2 id="utils">Базовые утилиты</h2>
+      <div class="code-header">
+        <span class="code-lang">JavaScript</span>
+        <button class="copy-btn" data-copy>Копировать</button>
+      </div>
+      <pre><code>// Повторение
+repeat(3, function(i) { log(i); }); // 0 1 2
+
+// Диапазоны
+range(5);          // [0,1,2,3,4]
+range(2, 8, 2);    // [2,4,6]
+linspace(0, 1, 5); // [0, 0.25, 0.5, 0.75, 1]
+
+// Функциональные
+const double = pipe(
+  function(x) { return x + 1; },
+  function(x) { return x * 2; }
+);
+log(double(3)); // 8
+
+// Debounce / Throttle
+const onSearch = debounce(function(q) {
+  log("Ищем:", q);
+}, 300);
+
+// Ожидание
+await sleep(1000);
+await waitFor(function() { return document.getElementById("ready"); });</code></pre>
+
+      <!-- DOM -->
+      <h2 id="dom">DOM</h2>
+      <h3>Селекторы</h3>
+      <table>
+        <thead>
+          <tr><th>Функция</th><th>Описание</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>$("id")</code></td><td>getElementById, бросает ошибку если нет</td></tr>
+          <tr><td><code>$safe("id")</code></td><td>То же, но возвращает null</td></tr>
+          <tr><td><code>$$(".cls")</code></td><td>querySelectorAll → массив</td></tr>
+          <tr><td><code>$$one(".cls")</code></td><td>querySelector, бросает если нет</td></tr>
+          <tr><td><code>$tag("div")</code></td><td>getElementsByTagName → массив</td></tr>
+          <tr><td><code>$class("btn")</code></td><td>getElementsByClassName → массив</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Работа с элементами</h3>
+      <div class="code-header">
+        <span class="code-lang">JavaScript</span>
+        <button class="copy-btn" data-copy>Копировать</button>
+      </div>
+      <pre><code>// Текст и HTML
+text("title", "Новый заголовок");
+const t = text("title");          // чтение
+
+html("content", "&lt;p&gt;Разметка&lt;/p&gt;"); // осторожно с XSS!
+
+// Атрибуты и классы
+attr("link", "href", "https://example.com");
+addClass("box", "active", "highlight");
+toggleClass("box", "open");
+hasClass("box", "open"); // true/false
+
+// Видимость
+hide("modal");
+show("modal");
+fadeIn("toast", 300);
+slideDown("panel");
+
+// Создание
+const btn = make("button", {
+  text: "Нажми",
+  class: "btn primary",
+  style: { padding: "10px 16px" },
+  onclick: function() { toastOk("Готово!"); }
+});
+append("app", btn);</code></pre>
+
+      <div class="alert alert-warn">
+        <span class="alert-icon">⚠</span>
+        <div>
+          <strong>Безопасность:</strong> <code>html()</code>, <code>render()</code> и передача HTML в UI-компоненты
+          не экранируют содержимое. Для пользовательских данных всегда используйте
+          <code>text()</code> или <code>escapeHTML()</code>.
+        </div>
+      </div>
+
+      <!-- EVENTS -->
+      <h2 id="events">События</h2>
+      <div class="code-header">
+        <span class="code-lang">JavaScript</span>
+        <button class="copy-btn" data-copy>Копировать</button>
+      </div>
+      <pre><code>on("btn", "click", function() {
+  toast("Клик!");
+});
+
+click("btn", function() { /* то же */ });
+
+onceEvent("btn", "click", function() {
+  log("Сработает только один раз");
+});
+
+// Клавиши
+onKey("Escape", function() { hide("modal"); });
+onShortcut("ctrl+s", function(e) {
+  e.preventDefault();
+  saveDoc();
+});
+
+bindKeys({
+  "ctrl+enter": function() { submitForm(); },
+  "alt+n": function() { newItem(); }
+});
+
+// Hover
+hover("card",
+  function() { addClass("card", "hover"); },
+  function() { removeClass("card", "hover"); }
+);</code></pre>
+
+      <!-- UI -->
+      <h2 id="ui">UI-компоненты</h2>
+      <p>Готовые визуальные компоненты «из коробки».</p>
+
+      <h3>Тосты</h3>
+      <div class="demo-box">
+        <div class="demo-label">Live Demo</div>
+        <button class="btn btn-primary" id="demo-toast-ok">Успех</button>
+        <button class="btn btn-ghost" id="demo-toast-err" style="margin-left:8px;">Ошибка</button>
+        <button class="btn btn-ghost" id="demo-toast-info" style="margin-left:8px;">Инфо</button>
+      </div>
+
+      <div class="code-header">
+        <span class="code-lang">JavaScript</span>
+        <button class="copy-btn" data-copy>Копировать</button>
+      </div>
+      <pre><code>toast("Обычное сообщение");
+toastOk("Сохранено");
+toastErr("Что-то пошло не так");
+toastInfo("Новая версия доступна");
+toastWarn("Проверьте данные");</code></pre>
+
+      <h3>Модалки, табы, аккордеон</h3>
+      <div class="code-header">
+        <span class="code-lang">JavaScript</span>
+        <button class="copy-btn" data-copy>Копировать</button>
+      </div>
+      <pre><code>modal("Заголовок", "&lt;p&gt;Содержимое модалки&lt;/p&gt;");
+
+tabs("tabs-root", [
+  { title: "Вкладка 1", content: "&lt;p&gt;Контент 1&lt;/p&gt;" },
+  { title: "Вкладка 2", content: "&lt;p&gt;Контент 2&lt;/p&gt;" }
+]);
+
+accordion("acc", [
+  { title: "Секция A", content: "Текст A" },
+  { title: "Секция B", content: "Текст B" }
+]);</code></pre>
+
+      <h3>Прогресс и анимации</h3>
+      <div class="demo-box">
+        <div class="demo-label">Progress</div>
+        <div id="progress-demo" style="height:16px;"></div>
+        <button class="btn btn-ghost" id="demo-progress" style="margin-top:12px;">Запустить</button>
+      </div>
+
+      <div class="code-header">
+        <span class="code-lang">JavaScript</span>
+        <button class="copy-btn" data-copy>Копировать</button>
+      </div>
+      <pre><code>progressBar("bar", 45);          // 45%
+progressBar("bar", 80, "#4ade80");
+
+countTo("counter", 1000, 1200);  // анимация числа
+shake("box");
+pulse("btn");
+bounce("icon");</code></pre>
+
+      <h3>Таблицы и списки</h3>
+      <div class="code-header">
+        <span class="code-lang">JavaScript</span>
+        <button class="copy-btn" data-copy>Копировать</button>
+      </div>
+      <pre><code>renderTable("table-root", [
+  { name: "Анна", age: 24 }, { name: "Борис", age: 31 }
+], ["name", "age"]);
+
+// Данные автоматически экранируются (с 1.1.2)</code></pre>
+
+      <!-- ARRAYS -->
+      <h2 id="arrays">Массивы</h2>
+      <p>Богатый набор функций в стиле lodash / Haskell.</p>
+
+      <div class="code-header">
+        <span class="code-lang">JavaScript</span>
+        <button class="copy-btn" data-copy>Копировать</button>
+      </div>
+      <pre><code>const nums = [3, 1, 4, 1, 5, 9, 2, 6];
+
+map(nums, function(x) { return x * 2; });
+filter(nums, function(x) { return x > 3; });
+reduce(nums, function(a, b) { return a + b; }, 0);
+
+unique(nums);           // [3,1,4,5,9,2,6]
+chunk(nums, 3);         // [[3,1,4],[1,5,9],[2,6]]
+shuffle(nums);
+sortBy(users, "age");
+groupBy(users, "role");
+sum(nums); avg(nums); min(nums); max(nums);
+
+take(nums, 3);
+drop(nums, 2);
+partition(nums, function(x) { return x % 2 === 0; });
+
+// Поиск и сортировки
+binarySearch(sorted, 5);
+quickSort(nums);
+mergeSort(nums);
+
+// Статистика
+median(nums);
+stddev(nums);
+frequencies(["a","b","a","c","a"]); // { a:3, b:1, c:1 }</code></pre>
+
+      <!-- STRINGS -->
+      <h2 id="strings">Строки</h2>
+      <div class="code-header">
+        <span class="code-lang">JavaScript</span>
+        <button class="copy-btn" data-copy>Копировать</button>
+      </div>
+      <pre><code>upper("привет");          // ПРИВЕТ
+capitalize("привет");     // Привет
+camelCase("hello-world"); // helloWorld
+snakeCase("helloWorld");  // hello_world
+kebabCase("helloWorld");  // hello-world
+slugify("Привет Мир!");   // privet-mir (упрощённо)
+
+template("Привет, {{name}}!", { name: "Анна" });
+truncate("Длинный текст...", 10);
+escapeHTML("&lt;script&gt;");    // &amp;lt;script&amp;gt;
+between("[a] [b]", "[", "]"); // a
+
+sprintf("User %s has %d points", "Anna", 42);</code></pre>
+
+      <!-- NUMBERS -->
+      <h2 id="numbers">Числа</h2>
+      <div class="code-header">
+        <span class="code-lang">JavaScript</span>
+        <button class="copy-btn" data-copy>Копировать</button>
+      </div>
+      <pre><code>randomInt(1, 100);
+randomChoice(["a", "b", "c"]);
+clamp(150, 0, 100);       // 100
+lerp(0, 10, 0.5);         // 5
+roundTo(3.14159, 2);      // 3.14
+percent(25, 200);         // 12.5
+smartNum(1500000);        // 1.5M
+ordinal(21);              // 21st
+fib(10); fact(5);
+gcd(48, 18); lcm(4, 6);
+primesTo(20);</code></pre>
+
+      <!-- OBJECTS -->
+      <h2 id="objects">Объекты</h2>
+      <div class="code-header">
+        <span class="code-lang">JavaScript</span>
+        <button class="copy-btn" data-copy>Копировать</button>
+      </div>
+      <pre><code>const user = { name: "Anna", age: 28, city: "Moscow" };
+
+pick(user, "name", "age");     // { name, age }
+omit(user, "city");
+deepClone(user);
+deepMerge({ a: 1 }, { b: 2 });
+
+// Пути (защищены от prototype pollution)
+setPath(obj, "user.profile.name", "Anna");
+getPath(obj, "user.profile.name");
+hasPath(obj, "user.profile");
+delPath(obj, "user.temp");
+
+// Опасно — выбросит ошибку:
+// setPath({}, "__proto__.polluted", true);</code></pre>
+
+      <!-- DATES -->
+      <h2 id="dates">Даты</h2>
+      <div class="code-header">
+        <span class="code-lang">JavaScript</span>
+        <button class="copy-btn" data-copy>Копировать</button>
+      </div>
+      <pre><code>now();                    // timestamp
+nowDate();                // Date
+formatDate(new Date(), "YYYY-MM-DD HH:mm");
+formatTime();             // HH:mm:ss
+addDays(new Date(), 7);
+diffDays(d1, d2);
+timeAgo("2026-12-01");    // "3 дн назад"
+isWeekend(new Date());
+dateStart(new Date());    // 00:00:00
+dateEnd(new Date());      // 23:59:59</code></pre>
+
+      <!-- TIMERS -->
+      <h2 id="timers">Таймеры и анимации</h2>
+      <div class="code-header">
+        <span class="code-lang">JavaScript</span>
+        <button class="copy-btn" data-copy>Копировать</button>
+      </div>
+      <pre><code>const id = every(1000, function() {
+  log("тик");
+});
+stopInterval(id);
+
+delay(500, function() { log("через полсекунды"); });
+
+// RAF
+rafLoop(function(now) {
+  // анимационный цикл
+  // return false; — чтобы остановить
+});
+
+tween(0, 100, 800, function(v) {
+  progressBar("bar", v);
+}, function() {
+  toastOk("Готово");
+});</code></pre>
+
+      <!-- NETWORK -->
+      <h2 id="network">Сеть</h2>
+      <div class="code-header">
+        <span class="code-lang">JavaScript</span>
+        <button class="copy-btn" data-copy>Копировать</button>
+      </div>
+      <pre><code>const data = await getJSON("https://api.example.com/users");
+const html = await getText("/page.html");
+
+await postJSON("/api/items", { title: "Новый" });
+await putJSON("/api/items/1", { title: "Обновлённый" });
+await del("/api/items/1");
+
+// С таймаутом и ретраями
+const res = await fetchTimeout("/api/slow", 3000);
+const res2 = await fetchRetry("/api/unstable", 3);
+
+// Кэш
+const cached = await cacheFetch("/api/config", 60000);</code></pre>
+
+      <!-- PROMISES -->
+      <h2 id="promises">Промисы</h2>
+      <div class="code-header">
+        <span class="code-lang">JavaScript</span>
+        <button class="copy-btn" data-copy>Копировать</button>
+      </div>
+      <pre><code>await promiseAll([getJSON("/a"), getJSON("/b")]);
+await promiseRace([fetchTimeout("/fast", 1000), sleep(2000)]);
+
+// Последовательное выполнение
+await series([
+  function() { return step1(); },
+  function() { return step2(); },
+  function() { return step3(); }
+]);
+
+await repeatAsync(5, async function(i) {
+  await postJSON("/log", { i: i });
+});</code></pre>
+
+      <!-- STORAGE -->
+      <h2 id="storage">Хранилище</h2>
+      <div class="code-header">
+        <span class="code-lang">JavaScript</span>
+        <button class="copy-btn" data-copy>Копировать</button>
+      </div>
+      <pre><code>// localStorage
+save("user", { name: "Anna" });
+const u = load("user", { name: "Guest" });
+drop("user");
+clearStore();
+
+// sessionStorage
+saveSession("temp", 123);
+loadSession("temp");
+
+// TTL
+ttlSave("token", "abc", 3600000); // 1 час
+const token = ttlLoad("token");
+
+// IndexedDB (простой key-value)
+await idbOpen("myapp");
+await idbSet("myapp", "key", { data: true });
+const val = await idbGet("myapp", "key");
+await idbDel("myapp", "key");</code></pre>
+
+      <div class="alert alert-danger">
+        <span class="alert-icon">🛑</span>
+        <div>
+          Не храните пароли, access-токены и другие секреты в <code>localStorage</code> /
+          <code>sessionStorage</code>. Любой скрипт на том же origin может их прочитать.
+        </div>
+      </div>
+
+      <!-- FORMS -->
+      <h2 id="forms">Формы и валидация</h2>
+      <div class="code-header">
+        <span class="code-lang">JavaScript</span>
+        <button class="copy-btn" data-copy>Копировать</button>
+      </div>
+      <pre><code>const data = formData("my-form");
+formFill("my-form", { email: "a@b.c", name: "Anna" });
+reset("my-form");
+
+const result = validateForm("my-form", {
+  email: [required(), email()],
+  name:  [required("Укажите имя"), minLenCheck(2)]
+});
+
+if (!result.valid) {
+  log(result.errors); // { email: "Неверный email", ... }
+}
+
+// Хелперы
+isEmail("test@mail.com");
+isURL("https://example.com");
+isPhone("+79001234567");
+isEmptyStr("  ");</code></pre>
+
+      <!-- ROUTER -->
+      <h2 id="router">Роутер, i18n, компоненты</h2>
+      <div class="code-header">
+        <span class="code-lang">JavaScript</span>
+        <button class="copy-btn" data-copy>Копировать</button>
+      </div>
+      <pre><code>// Hash-роутер
+route("/", function() {
+  render("app", "&lt;h1&gt;Главная&lt;/h1&gt;");
+});
+route("/about", function() {
+  render("app", "&lt;h1&gt;О проекте&lt;/h1&gt;");
+});
+startRouter(function() {
+  render("app", "&lt;h1&gt;404&lt;/h1&gt;");
+});
+navigate("/about");
+
+// i18n
+i18n("ru", { hello: "Привет, {{name}}!" });
+i18n("en", { hello: "Hello, {{name}}!" });
+setLang("ru");
+t("hello", { name: "Анна" }); // "Привет, Анна!"
+
+// Компоненты
+component("UserCard", function(props) {
+  return "&lt;div class='card'&gt;" + escapeHTML(props.name) + "&lt;/div&gt;";
+});
+mount("sidebar", UserCard({ name: "Анна" }));</code></pre>
+
+      <!-- MARKDOWN -->
+      <h2 id="markdown">Markdown</h2>
+      <p>Лёгкий парсер с экранированием HTML и проверкой ссылок (с 1.1.2).</p>
+      <div class="code-header">
+        <span class="code-lang">JavaScript</span>
+        <button class="copy-btn" data-copy>Копировать</button>
+      </div>
+      <pre><code>const html = md(`
+# Заголовок
+Это **жирный** и *курсив*.
+
+- пункт 1
+- пункт 2
+
+[Ссылка](https://example.com)
+`);
+
+// mdInline — только инлайн-разметка
+mdInline("**важно** и `код`");</code></pre>
+
+      <!-- CRYPTO -->
+      <h2 id="crypto">Криптография</h2>
+      <div class="code-header">
+        <span class="code-lang">JavaScript</span>
+        <button class="copy-btn" data-copy>Копировать</button>
+      </div>
+      <pre><code>cryptoRandom();           // 32 hex-символа
+await sha256("hello");
+randomBytes(16);          // Uint8Array
+randomHex(8);
+randomPassword(20);       // криптостойкий пароль
+
+uuid();                   // crypto.randomUUID()
+randomId("user");         // user-a1b2c3d4</code></pre>
+
+      <!-- CANVAS -->
+      <h2 id="canvas">Canvas & Audio</h2>
+      <div class="code-header">
+        <span class="code-lang">JavaScript</span>
+        <button class="copy-btn" data-copy>Копировать</button>
+      </div>
+      <pre><code>const c = canvas("my-canvas");
+c.clear();
+c.rect(10, 10, 100, 60, "#38bdf8");
+c.circle(200, 80, 40, "#4ade80");
+c.text("wieLang", 20, 120, "#fff", "20px Inter");
+
+// Звук
+beep(440, 200, 0.15);
+speak("Привет из wieLang", "ru-RU");
+
+const player = audio("/sound.mp3");
+player.play();
+player.volume(0.5);</code></pre>
+
+      <!-- MISC -->
+      <h2 id="misc">Прочее</h2>
+      <div class="code-header">
+        <span class="code-lang">JavaScript</span>
+        <button class="copy-btn" data-copy>Копировать</button>
+      </div>
+      <pre><code>// Среда
+isDev(); isProd(); env(); // "dev" | "prod"
+isMobile(); isTouch(); isOnline();
+browser(); // "Chrome" | "Firefox" | ...
+
+// Буфер обмена
+await copy("Текст для копирования");
+
+// Форматирование
+money(12500.5);           // "12 500,50 ₽"
+plural(5, "файл", "файла", "файлов");
+bytes(1536000);           // "1.5 MB"
+
+// Store (реактивное состояние)
+const store = createStore({ count: 0 });
+store.sub(function(s) { text("cnt", s.count); });
+store.update(function(s) { return { count: s.count + 1 }; });
+
+// Event bus
+bus.on("user:login", function(u) { log(u); });
+bus.emit("user:login", { id: 1 });
+
+// WebSocket (только wss://)
+const ws = wsConnect("wss://echo.websocket.org", {
+  onMessage: function(data) { log(data); }
+});
+ws.send({ type: "ping" });</code></pre>
+
+      <!-- SECURITY -->
+      <h2 id="security">Безопасность (1.1.2)</h2>
+      <p>В версии 1.1.2 были закрыты критические и высокие уязвимости.</p>
+
+      <table>
+        <thead>
+          <tr><th>Проблема</th><th>Статус</th><th>Что сделано</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>safeEval</code> / <code>new Function</code></td>
+            <td><span class="badge badge-green">Исправлено</span></td>
+            <td>Функция отключена, возвращает <code>null</code></td>
+          </tr>
+          <tr>
+            <td>Prototype Pollution (<code>setPath</code>, <code>deepMerge</code>)</td>
+            <td><span class="badge badge-green">Исправлено</span></td>
+            <td>Запрещены ключи <code>__proto__</code>, <code>constructor</code>, <code>prototype</code></td>
+          </tr>
+          <tr>
+            <td>XSS в <code>renderTable</code>, <code>renderTemplate</code>, <code>paginateRender</code></td>
+            <td><span class="badge badge-green">Исправлено</span></td>
+            <td>Автоматическое экранирование значений</td>
+          </tr>
+          <tr>
+            <td>XSS в Markdown</td>
+            <td><span class="badge badge-green">Исправлено</span></td>
+            <td>Экранирование + фильтрация опасных протоколов ссылок</td>
+          </tr>
+          <tr>
+            <td>WebSocket</td>
+            <td><span class="badge badge-green">Исправлено</span></td>
+            <td>Разрешён только протокол <code>wss://</code></td>
+          </tr>
+          <tr>
+            <td>UUID / randomId</td>
+            <td><span class="badge badge-green">Исправлено</span></td>
+            <td>Используется <code>crypto.getRandomValues</code> / <code>randomUUID</code></td>
+          </tr>
+          <tr>
+            <td>Загрузка <code>.w</code> файлов</td>
+            <td><span class="badge badge-orange">By design</span></td>
+            <td>Выполнение кода — часть языка. Загружайте только доверенные файлы + CSP</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="alert alert-warn">
+        <span class="alert-icon">⚠</span>
+        <div>
+          <strong>Рекомендации:</strong>
+          <ul style="margin:8px 0 0 18px;">
+            <li>Всегда используйте <code>text()</code> для пользовательского ввода.</li>
+            <li>Перед <code>html()</code> / <code>render()</code> применяйте <code>escapeHTML()</code> или санитайзер.</li>
+            <li>Подключайте <code>.w</code> только с доверенных доменов.</li>
+            <li>Настройте Content-Security-Policy на продакшене.</li>
+            <li>Не храните секреты в localStorage.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 id="version">Версии API</h2>
+      <p>Рантайм поддерживает несколько версий API одновременно. В мета-директиве <code>//!wie_ver</code> можно зафиксировать нужную:</p>
+      <ul>
+        <li><strong>1.0.0</strong> — базовые DOM, консоль, утилиты, сеть, даты</li>
+        <li><strong>1.1.0</strong> — массивы, строки, объекты, UI, формы, роутер, markdown</li>
+        <li><strong>1.1.1</strong> — WebSocket, canvas, audio, crypto, IndexedDB, файлы</li>
+        <li><strong>1.1.2</strong> — security hardening (текущая)</li>
+      </ul>
+
+      <div class="card" style="margin-top:40px;">
+        <h4 style="margin-top:0;">Готовы начать?</h4>
+        <p style="margin-bottom:16px;">Подключите рантайм с CDN и добавьте свой <code>.w</code> файл на страницу.</p>
+        <button class="btn btn-primary" id="btn-add-to-site-bottom">Добавить на сайт</button>
+      </div>
+    </article>
+
+    <footer class="footer">
+      wieLang Runtime · v1.1.2 · Made for simple web · frfy Solutions
+    </footer>
+  </div>
+
+  <!-- Runtime -->
+  <script src="https://cdn.fbn.su/static/wielang/wie.js"></script>
+  <!-- Page logic -->
+  <script data-wie="backend.w"></script>
+</body>
+</html>
